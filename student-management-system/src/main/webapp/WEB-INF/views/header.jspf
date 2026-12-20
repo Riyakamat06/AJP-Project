@@ -1,0 +1,44 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Student Management System</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; }
+  nav { background: #2c3e50; padding: 12px 24px; }
+  nav a { color: #fff; margin-right: 18px; text-decoration: none; }
+  .box { max-width: 800px; margin: 24px auto; background: #fff; padding: 20px 28px; border-radius: 6px; }
+  label { display: block; margin-top: 10px; font-weight: bold; }
+  input[type=text], input[type=password], input[type=number], input[type=email], select, textarea {
+    width: 100%; padding: 7px; margin-top: 4px; box-sizing: border-box; }
+  button, .btn { background: #2c3e50; color: #fff; border: none; padding: 8px 16px; margin-top: 14px;
+    cursor: pointer; text-decoration: none; display: inline-block; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  .err { color: #c0392b; } .ok { color: #27ae60; }
+</style>
+</head>
+<body>
+<nav>
+  <c:set var="base" value="${pageContext.request.contextPath}"/>
+  <c:choose>
+    <c:when test="${sessionScope.role == 'ADMIN'}">
+      <a href="${base}/admin/dashboard">Dashboard</a>
+      <a href="${base}/admin/students">View Students</a>
+      <a href="${base}/admin/students/add">Add Student</a>
+      <a href="${base}/logout">Logout</a>
+    </c:when>
+    <c:when test="${sessionScope.role == 'STUDENT'}">
+      <a href="${base}/student/dashboard">Dashboard</a>
+      <a href="${base}/student/profile">My Profile</a>
+      <a href="${base}/logout">Logout</a>
+    </c:when>
+    <c:otherwise>
+      <a href="${base}/login">Login</a>
+      <a href="${base}/register">Student Registration</a>
+    </c:otherwise>
+  </c:choose>
+</nav>
+<div class="box">
